@@ -1,0 +1,33 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.11.12306.390 stable
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Momentum.DAL", "Momentum.DAL\Momentum.DAL.csproj", "{87AB20CA-A4D4-46E4-BCA7-B0D3F44EB600}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Momentum.BLL", "Momentum.BLL\Momentum.BLL.csproj", "{47C36B9C-03E6-465A-A8ED-D1B34D8E71D1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Momentum.Web", "Momentum.Web\Momentum.Web.csproj", "{BD399089-9C08-4E2E-AF9E-6D5B4317AE84}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{87AB20CA-A4D4-46E4-BCA7-B0D3F44EB600}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{87AB20CA-A4D4-46E4-BCA7-B0D3F44EB600}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{87AB20CA-A4D4-46E4-BCA7-B0D3F44EB600}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{87AB20CA-A4D4-46E4-BCA7-B0D3F44EB600}.Release|Any CPU.Build.0 = Release|Any CPU
+		{47C36B9C-03E6-465A-A8ED-D1B34D8E71D1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{47C36B9C-03E6-465A-A8ED-D1B34D8E71D1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{47C36B9C-03E6-465A-A8ED-D1B34D8E71D1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{47C36B9C-03E6-465A-A8ED-D1B34D8E71D1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BD399089-9C08-4E2E-AF9E-6D5B4317AE84}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BD399089-9C08-4E2E-AF9E-6D5B4317AE84}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BD399089-9C08-4E2E-AF9E-6D5B4317AE84}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BD399089-9C08-4E2E-AF9E-6D5B4317AE84}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

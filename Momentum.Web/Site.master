@@ -1,0 +1,70 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="Momentum.Web.SiteMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><asp:ContentPlaceHolder ID="TitleContent" runat="server">Momentum</asp:ContentPlaceHolder></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="<%= ResolveUrl("~/Content/site.css") + "?v=responsive-menu-20261217" %>" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script>
+        (function () {
+            var preference = 'system';
+            try { preference = localStorage.getItem('momentum-theme') || 'system'; } catch (ignore) { }
+            var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var isDark = preference === 'dark' || (preference === 'system' && systemDark);
+            document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+            document.documentElement.dataset.themePreference = preference;
+        }());
+    </script>
+</head>
+<body id="appBody" runat="server">
+<svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+    <symbol id="i-tasks" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M3.5 6 5 7.5 7 5.5M3.5 12 5 13.5 7 11.5M3.5 18 5 19.5 7 17.5"/></symbol>
+    <symbol id="i-habits" viewBox="0 0 24 24"><path d="m12 3 2 6 6 2-6 2-2 7-2-7-6-2 6-2 2-6Z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></symbol>
+    <symbol id="i-goals" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-analytics" viewBox="0 0 24 24"><path d="M4 20V12m6 8V5m6 15v-7m5 7H2"/></symbol>
+    <symbol id="i-journal" viewBox="0 0 24 24"><path d="M6 3h12a2 2 0 0 1 2 2v16H7a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2Z"/><path d="M9 8h7m-7 4h7m-7 4h7"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="m8 12-1 9 5-3 5 3-1-9"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13.5a7.6 7.6 0 0 0 0-3l2-1.5-2-3-2.3 1a7.8 7.8 0 0 0-2.6-1.5L13.8 3h-3.6l-.4 2.5a7.8 7.8 0 0 0-2.6 1.5l-2.3-1-2 3 2 1.5a7.6 7.6 0 0 0 0 3l-2 1.5 2 3 2.3-1a7.8 7.8 0 0 0 2.6 1.5l.4 2.5h3.6l.4-2.5a7.8 7.8 0 0 0 2.6-1.5l2.3 1 2-3-2-1.5Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></symbol>
+</svg>
+<form id="mainForm" runat="server">
+    <input type="hidden" name="__MomentumCsrf" value="<%= Server.HtmlEncode(CsrfTokenValue) %>" />
+    <header class="topbar">
+        <a class="brand" href="Dashboard.aspx" aria-label="Momentum home">momentum</a>
+        <button class="mobile-nav" type="button" aria-label="Open navigation" aria-controls="mainNavigation" aria-expanded="false" data-menu-toggle><svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg></button>
+        <div class="top-actions">
+            <span class="date-label"><%= DateTime.Today.ToString("dddd, MMM d") %></span>
+            <button class="theme-button" type="button" data-theme-toggle title="Change theme" aria-label="Change theme"><svg class="icon" aria-hidden="true"><use href="#i-theme" /></svg></button>
+            <asp:PlaceHolder ID="SignedIn" runat="server"><span class="user-avatar" aria-hidden="true"><asp:Literal ID="AvatarInitial" runat="server" /></span><asp:Label ID="UserLabel" runat="server" CssClass="user-chip" /><asp:LinkButton ID="SignOutButton" runat="server" CssClass="logout-link" OnClick="SignOut_Click" CausesValidation="false">Sign out</asp:LinkButton></asp:PlaceHolder>
+        </div>
+    </header>
+    <div class="layout">
+        <div class="nav-scrim" data-menu-close></div>
+        <aside class="sidebar" id="mainNavigation" aria-label="Main navigation">
+            <div class="nav-caption">WORKSPACE</div>
+            <a id="NavDay" runat="server" href="Dashboard.aspx" class="nav-link"><svg class="icon" aria-hidden="true"><use href="#i-grid" /></svg><span>My Day</span></a>
+            <a id="NavTasks" runat="server" href="Tasks.aspx" class="nav-link"><svg class="icon" aria-hidden="true"><use href="#i-tasks" /></svg><span>All tasks</span></a>
+            <a id="NavHabits" runat="server" href="Habits.aspx" class="nav-link"><svg class="icon" aria-hidden="true"><use href="#i-habits" /></svg><span>Habits</span></a>
+            <a id="NavCalendar" runat="server" href="Calendar.aspx" class="nav-link"><svg class="icon" aria-hidden="true"><use href="#i-calendar" /></svg><span>Calendar</span></a>
+            <div class="nav-caption">GROWTH</div>
+            <a id="NavGoals" runat="server" href="Goals.aspx" class="nav-link"><svg class="icon" aria-hidden="true"><use href="#i-goals" /></svg><span>Goals</span></a>
+            <a id="NavAnalytics" runat="server" href="Analytics.aspx" class="nav-link"><svg class="icon" aria-hidden="true"><use href="#i-analytics" /></svg><span>Analytics</span></a>
+            <a id="NavJournal" runat="server" href="Journal.aspx" class="nav-link"><svg class="icon" aria-hidden="true"><use href="#i-journal" /></svg><span>Journal</span></a>
+            <a id="NavAchievements" runat="server" href="Achievements.aspx" class="nav-link"><svg class="icon" aria-hidden="true"><use href="#i-award" /></svg><span>Achievements</span></a>
+            <a id="NavSettings" runat="server" href="Settings.aspx" class="nav-link"><svg class="icon" aria-hidden="true"><use href="#i-settings" /></svg><span>Settings</span></a>
+            <div class="sidebar-bottom"><div class="focus-card"><div class="focus-icon"><svg class="icon" aria-hidden="true"><use href="#i-habits" /></svg></div><strong>Small steps count.</strong><p>Keep your momentum going today.</p></div></div>
+        </aside>
+        <main class="main-content"><asp:ContentPlaceHolder ID="MainContent" runat="server" /></main>
+    </div>
+    <footer>Momentum <span>&middot;</span> Your day, with intention</footer>
+</form>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="<%= ResolveUrl("~/Scripts/app.js") + "?v=theme-preview-20261217" %>"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build outputs
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+packages/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+secrets.json
+
+# SQL Server database files and backups
+*.mdf
+*.ldf
+*.bak
+
+# Archived project backups
+**/.final-review-backup-*/
+**/Backup/
+**/Backup1/
+**/E2E-fixes-backup-*/
+**/E2E-fixes-final-backup-*/
+**/Task-delete-fix-backup-*/
+**/UpgradeLog*/
